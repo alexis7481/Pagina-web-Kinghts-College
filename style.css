@@ -1,0 +1,404 @@
+/* ===== Variables ===== */
+:root {
+  --tinta: #0f1b2d;
+  --mar: #17304b;
+  --mar-claro: #1f4466;
+  --vela: #eaf0f5;
+  --vela-suave: #b7c5d3;
+  --laton: #c9a24b;
+  --marea: #6cc0bd;
+  --titulo: "Cormorant Garamond", Georgia, serif;
+  --texto: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ancho: 1120px;
+}
+
+/* ===== Base ===== */
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 72px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+body {
+  margin: 0;
+  background: var(--tinta);
+  color: var(--vela);
+  font-family: var(--texto);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: var(--titulo);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+}
+
+h2 { font-size: clamp(2rem, 4vw, 2.75rem); margin-bottom: 24px; }
+h3 { font-size: 1.5rem; }
+
+p { margin: 0 0 1em; }
+
+a { color: var(--marea); }
+
+a:focus-visible {
+  outline: 3px solid var(--marea);
+  outline-offset: 3px;
+}
+
+/* ===== Aviso y cabecera ===== */
+.aviso {
+  background: var(--laton);
+  color: var(--tinta);
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 6px 16px;
+}
+
+.cabecera {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 32px;
+  padding: 12px 24px;
+  background: var(--tinta);
+  border-bottom: 1px solid var(--mar-claro);
+}
+
+.marca {
+  font-family: var(--titulo);
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--vela);
+  text-decoration: none;
+}
+
+.cabecera nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+
+.cabecera nav a {
+  color: var(--vela-suave);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+
+.cabecera nav a:hover {
+  color: var(--vela);
+  border-bottom-color: var(--laton);
+}
+
+/* ===== Hero ===== */
+.hero {
+  max-width: var(--ancho);
+  margin: 0 auto;
+  padding: 72px 24px 88px;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem, 9vw, 6.5rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 24px;
+}
+
+.lead {
+  font-size: 1.3rem;
+  color: var(--vela-suave);
+  max-width: 34ch;
+  margin-bottom: 32px;
+}
+
+.botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.boton {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 2px solid var(--laton);
+  border-radius: 4px;
+  background: var(--laton);
+  color: var(--tinta);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.boton:hover {
+  background: var(--vela);
+  border-color: var(--vela);
+}
+
+.boton.secundario {
+  background: transparent;
+  border-color: var(--vela-suave);
+  color: var(--vela);
+}
+
+.boton.secundario:hover {
+  background: var(--vela);
+  border-color: var(--vela);
+  color: var(--tinta);
+}
+
+/* Carta decorativa: recuerda a la mecánica de cartas del juego */
+.hero-carta {
+  position: relative;
+  isolation: isolate;
+  justify-self: center;
+  width: min(300px, 80%);
+  aspect-ratio: 2 / 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--mar);
+  border: 3px solid var(--laton);
+  border-radius: 18px;
+  color: var(--laton);
+  transform: rotate(4deg);
+}
+
+.hero-carta::before {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--laton);
+  border-radius: 10px;
+  opacity: 0.5;
+}
+
+.hero-carta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border: 3px solid var(--marea);
+  border-radius: 18px;
+  transform: rotate(-9deg);
+}
+
+.hero-carta span {
+  font-family: var(--titulo);
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: var(--vela);
+}
+
+/* ===== Secciones ===== */
+.seccion {
+  padding: 80px 24px;
+}
+
+.seccion.alterna {
+  background: var(--mar);
+}
+
+.contenedor {
+  max-width: var(--ancho);
+  margin: 0 auto;
+}
+
+.texto {
+  max-width: 68ch;
+}
+
+.intro {
+  color: var(--vela-suave);
+  max-width: 60ch;
+  margin-bottom: 40px;
+}
+
+/* Rasgos del juego */
+.rasgos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 40px 48px;
+  margin-top: 48px;
+}
+
+.rasgo {
+  border-top: 2px solid var(--laton);
+  padding-top: 16px;
+}
+
+.rasgo h3 { margin-bottom: 8px; }
+.rasgo p { color: var(--vela-suave); margin: 0 0 0.8em; }
+.rasgo p:last-child { margin-bottom: 0; }
+
+/* ===== Galería de personajes ===== */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 24px;
+}
+
+.personaje {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 10px 10px 18px;
+  background: var(--mar);
+  border: 2px solid var(--laton);
+  border-radius: 14px;
+}
+
+.foto {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--mar-claro);
+  border-radius: 6px;
+}
+
+.foto .inicial {
+  font-family: var(--titulo);
+  font-size: 4.5rem;
+  font-weight: 700;
+  color: var(--laton);
+  opacity: 0.7;
+}
+
+.foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.personaje figcaption {
+  padding: 0 8px;
+}
+
+.personaje h3 { font-size: 1.6rem; }
+
+.personaje .rol {
+  color: var(--marea);
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin: 2px 0 8px;
+}
+
+.personaje figcaption p:last-child {
+  color: var(--vela-suave);
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Tarjetas dentro de una sección con fondo alterno */
+.alterna .personaje {
+  background: var(--tinta);
+}
+
+.texto + .galeria {
+  margin-top: 40px;
+}
+
+/* ===== Capturas ===== */
+.capturas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+
+.captura {
+  margin: 0;
+  padding: 8px;
+  border: 2px solid var(--laton);
+  border-radius: 14px;
+}
+
+.foto.ancha {
+  aspect-ratio: 16 / 9;
+}
+
+.foto.ancha .inicial {
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* ===== Ficha técnica ===== */
+.ficha {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0 40px;
+  margin: 0;
+  max-width: 760px;
+}
+
+.ficha dt,
+.ficha dd {
+  margin: 0;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--mar-claro);
+}
+
+.ficha dt {
+  color: var(--laton);
+  font-weight: 600;
+}
+
+/* ===== Pie ===== */
+.pie {
+  padding: 40px 24px;
+  border-top: 1px solid var(--mar-claro);
+  color: var(--vela-suave);
+  font-size: 0.95rem;
+}
+
+.pie p {
+  max-width: var(--ancho);
+  margin: 0 auto;
+}
+
+/* ===== Móvil y tableta ===== */
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+    padding-top: 48px;
+  }
+
+  .hero-carta {
+    width: min(240px, 70%);
+    margin-top: 16px;
+  }
+
+  .seccion { padding: 56px 20px; }
+}
+
+@media (max-width: 520px) {
+  .ficha {
+    grid-template-columns: 1fr;
+  }
+
+  .ficha dt {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}

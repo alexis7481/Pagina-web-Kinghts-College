@@ -1,0 +1,11 @@
+Guarda aqui las imagenes de la web, con estos nombres exactos:
+
+Personajes:
+  argo.jpg  paul.jpg  theo.jpg  julius.jpg  grantly.jpg
+Secuela:
+  gamir.jpg  felix.jpg  bayfreed.jpg
+Capturas:
+  captura1.jpg  captura2.jpg  captura3.jpg
+
+Mientras no esten, la web muestra un hueco con la inicial del personaje.
+Usa solo imagenes oficiales del juego y cita siempre a KAIJYU-09.
