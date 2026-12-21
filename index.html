@@ -7,19 +7,24 @@
   <meta name="description" content="Todo sobre Knights College, la novela visual kemono de KAIJYU-09: historia, personajes, secuela y ficha técnica.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <script>document.documentElement.classList.add('js')</script>
+  <canvas id="polvo" aria-hidden="true"></canvas>
+  <div class="progreso" aria-hidden="true"></div>
 
   <header class="cabecera">
     <a class="marca" href="#inicio">Knights College</a>
-    <nav aria-label="Principal">
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menú</button>
+    <nav id="nav" aria-label="Principal">
       <a href="#juego">El juego</a>
       <a href="#personajes">Personajes</a>
       <a href="#secuela">Secuela</a>
       <a href="#capturas">Capturas</a>
       <a href="#ficha">Ficha técnica</a>
+      <span class="indicador" aria-hidden="true"></span>
     </nav>
   </header>
 
@@ -34,12 +39,10 @@
           <a class="boton secundario" href="https://store.steampowered.com/app/1510030">Ver en Steam</a>
         </div>
       </div>
-      <div class="hero-carta" aria-hidden="true">
-        <svg viewBox="0 0 100 120" width="120" height="144" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M50 6 L90 20 V58 C90 86 70 104 50 114 C30 104 10 86 10 58 V20 Z"/>
-          <path d="M50 30 V88 M36 46 H64"/>
-        </svg>
-        <span>Carta de ingreso</span>
+      <div class="mazo">
+        <button class="naipe" data-ver="Theo" aria-label="Ver a Theo"><img src="img/theo.webp" alt=""></button>
+        <button class="naipe" data-ver="Grantly" aria-label="Ver a Grantly"><img src="img/grantly.webp" alt=""></button>
+        <button class="naipe" data-ver="Argo" aria-label="Ver a Argo"><img src="img/argo.webp" alt=""></button>
       </div>
     </section>
 
@@ -51,6 +54,7 @@
           <p>Argo, un joven que lleva una vida tranquila en un pueblo pesquero, recibe una carta de recomendación del Knights College, una academia de caballeros de la isla de Craig a la que solo suelen acceder personas de linaje o posición elevada. Argo es un plebeyo, pero lo han elegido por un poder especial que despierta en él: convertir la información en cartas.</p>
         </div>
 
+        <div class="pestanas" role="tablist" aria-label="Sobre el juego"></div>
         <div class="rasgos">
           <article class="rasgo">
             <h3>La historia</h3>
@@ -80,8 +84,8 @@
         <p class="intro">Una selección de los compañeros que Argo conoce en el Knights College.</p>
 
         <div class="galeria">
-          <figure class="personaje">
-            <div class="foto"><span class="inicial">A</span><img src="img/argo.png" alt="Argo" onerror="this.remove()"></div>
+          <figure style="--c:#63b7e6" class="personaje">
+            <div class="foto"><span class="inicial">A</span><img src="img/argo.webp" loading="lazy" decoding="async" alt="Argo" onerror="this.remove()"></div>
             <figcaption>
               <h3>Argo</h3>
               <p class="rol">Protagonista</p>
@@ -89,8 +93,8 @@
             </figcaption>
           </figure>
 
-          <figure class="personaje">
-            <div class="foto"><span class="inicial">P</span><img src="img/paul.png" alt="Paul" onerror="this.remove()"></div>
+          <figure style="--c:#b9c9ee" class="personaje">
+            <div class="foto"><span class="inicial">P</span><img src="img/paul.webp" loading="lazy" decoding="async" alt="Paul" onerror="this.remove()"></div>
             <figcaption>
               <h3>Paul</h3>
               <p class="rol">Compañero de academia</p>
@@ -98,8 +102,8 @@
             </figcaption>
           </figure>
 
-          <figure class="personaje">
-            <div class="foto"><span class="inicial">T</span><img src="img/theo.png" alt="Theo" onerror="this.remove()"></div>
+          <figure style="--c:#d0647a" class="personaje">
+            <div class="foto"><span class="inicial">T</span><img src="img/theo.webp" loading="lazy" decoding="async" alt="Theo" onerror="this.remove()"></div>
             <figcaption>
               <h3>Theo</h3>
               <p class="rol">Estudiante de intercambio</p>
@@ -107,8 +111,8 @@
             </figcaption>
           </figure>
 
-          <figure class="personaje">
-            <div class="foto"><span class="inicial">J</span><img src="img/julius.png" alt="Julius" onerror="this.remove()"></div>
+          <figure style="--c:#dca866" class="personaje">
+            <div class="foto"><span class="inicial">J</span><img src="img/julius.webp" loading="lazy" decoding="async" alt="Julius" onerror="this.remove()"></div>
             <figcaption>
               <h3>Julius</h3>
               <p class="rol">Estudiante de curso superior</p>
@@ -116,8 +120,8 @@
             </figcaption>
           </figure>
 
-          <figure class="personaje">
-            <div class="foto"><span class="inicial">G</span><img src="img/grantly.png" alt="Grantly" onerror="this.remove()"></div>
+          <figure style="--c:#f09a45" class="personaje">
+            <div class="foto"><span class="inicial">G</span><img src="img/grantly.webp" loading="lazy" decoding="async" alt="Grantly" onerror="this.remove()"></div>
             <figcaption>
               <h3>Grantly</h3>
               <p class="rol">Apoyo cercano de Argo</p>
@@ -137,8 +141,8 @@
         </div>
 
         <div class="galeria">
-          <figure class="personaje">
-            <div class="foto"><span class="inicial">G</span><img src="img/gamir.png" alt="Gamir" onerror="this.remove()"></div>
+          <figure style="--c:#c4a084" class="personaje">
+            <div class="foto"><span class="inicial">G</span><img src="img/gamir.webp" loading="lazy" decoding="async" alt="Gamir" onerror="this.remove()"></div>
             <figcaption>
               <h3>Gamir</h3>
               <p class="rol">Estudiante nuevo</p>
@@ -146,8 +150,8 @@
             </figcaption>
           </figure>
 
-          <figure class="personaje">
-            <div class="foto"><span class="inicial">F</span><img src="img/felix.png" alt="Felix" onerror="this.remove()"></div>
+          <figure style="--c:#ac9af5" class="personaje">
+            <div class="foto"><span class="inicial">F</span><img src="img/felix.webp" loading="lazy" decoding="async" alt="Felix" onerror="this.remove()"></div>
             <figcaption>
               <h3>Felix</h3>
               <p class="rol">Estudiante internacional</p>
@@ -155,8 +159,8 @@
             </figcaption>
           </figure>
 
-          <figure class="personaje">
-            <div class="foto"><span class="inicial">B</span><img src="img/bayfreet.png" alt="Bayfreed" onerror="this.remove()"></div>
+          <figure style="--c:#86a8ff" class="personaje">
+            <div class="foto"><span class="inicial">B</span><img src="img/bayfreet.webp" loading="lazy" decoding="async" alt="Bayfreed" onerror="this.remove()"></div>
             <figcaption>
               <h3>Bayfreed</h3>
               <p class="rol">Comandante de caballeros</p>
@@ -174,13 +178,13 @@
 
         <div class="capturas">
           <figure class="captura">
-            <div class="foto ancha"><span class="inicial">Captura 1</span><img src="img/captura1.png" alt="Captura de pantalla de Knights College" onerror="this.remove()"></div>
+            <div class="foto ancha"><span class="inicial">Captura 1</span><img src="img/captura1.webp" loading="lazy" decoding="async" alt="Captura de pantalla de Knights College" onerror="this.remove()"></div>
           </figure>
           <figure class="captura">
-            <div class="foto ancha"><span class="inicial">Captura 2</span><img src="img/captura2.png" alt="Captura de pantalla de Knights College" onerror="this.remove()"></div>
+            <div class="foto ancha"><span class="inicial">Captura 2</span><img src="img/captura2.webp" loading="lazy" decoding="async" alt="Captura de pantalla de Knights College" onerror="this.remove()"></div>
           </figure>
           <figure class="captura">
-            <div class="foto ancha"><span class="inicial">Captura 3</span><img src="img/captura3.png" alt="Captura de pantalla de Knights College" onerror="this.remove()"></div>
+            <div class="foto ancha"><span class="inicial">Captura 3</span><img src="img/captura3.webp" loading="lazy" decoding="async" alt="Captura de pantalla de Knights College" onerror="this.remove()"></div>
           </figure>
         </div>
       </div>
@@ -195,7 +199,7 @@
           <dt>Lanzamiento</dt><dd>15 de enero de 2021 (Steam)</dd>
           <dt>Género</dt><dd>Novela visual, aventura y simulación</dd>
           <dt>Plataforma</dt><dd>PC (Windows 10, 64 bits)</dd>
-          <dt>Idiomas</dt><dd>Inglés, coreano, francés, Español, Vientnamita y Chino (Simplificado y Tradicional). </dd>
+          <dt>Idiomas</dt><dd>Inglés, coreano, francés, español, vietnamita y chino (simplificado y tradicional).</dd>
           <dt>Clasificación</dt><dd>Solo para adultos (+18)</dd>
           <dt>Emisión en directo</dt><dd>Permitida hasta el capítulo 3</dd>
         </dl>
@@ -205,8 +209,14 @@
   </main>
 
   <footer class="pie">
-    <p>Web hecha por mi (UN FAN) no es oficial, espero que os guste :3</p>
+    <p>Web hecha por un fan. No es oficial. ¡Espero que os guste! :3</p>
+    <p>Knights College y sus imágenes pertenecen a KAIJYU-09.</p>
   </footer>
 
+  <dialog aria-label="Visor">
+    <div class="visor"><img src="data:," alt=""><div></div></div>
+    <p class="controles"><button data-ant>Anterior</button><button data-cerrar>Cerrar</button><button data-sig>Siguiente</button></p>
+  </dialog>
+  <script src="script.js"></script>
 </body>
 </html>
